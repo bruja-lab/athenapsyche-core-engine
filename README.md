@@ -1,8 +1,8 @@
-# =====================================
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ATHENAPSYCHE EMBEDDED INFERENCE ENGINE CORE (v1.0-ALPHA)
 # SECURITY STATE: 100% OFFLINE // AIR-GAPPED HARDENING // ZERO-TRUST PIPELINE
 # ARCHITECT: BRUJA-LAB (KRYSTLE HAMLETT)
-# ======================================
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## 🔬 Project Overview
 The `athenapsyche-core-engine` is a bare-metal, dependency-free local AI inference simulation written entirely in optimized C++. This project acts as a direct, hardware-native replacement for resource-intensive, cloud-dependent, or network-facing AI wrapper layers (like standard local web APIs). 
