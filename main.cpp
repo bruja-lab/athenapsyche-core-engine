@@ -1,105 +1,624 @@
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
-#include <map>
-#include <cmath>
-#include <algorithm>
-
-// ==============================================================================
-// SYSTEM LOGIC: ATHENAPSYCHE CORE INFERENCE PIPELINE (v1.0-ALPHA)
-// SECURITY PROFILE: 100% OFFLINE // ZERO-TRUST // HARDWARE DIRECT
-// ==============================================================================
-
-class AthenapsycheEngine {
-private:
-    std::map<std::string, int> lexicon_map;
-    std::vector<std::string> reverse_vocab;
-    std::vector<float> hardware_matrix_weights;
-    float system_temperature;
-
-public:
-    AthenapsycheEngine(float temp) : system_temperature(temp) {
-        std::cout << "[⚡] INITIALIZING ATHENAPSYCHE ON-PREMISE ENGINE BACKBONE...\n";
-        initialize_local_lexicon();
-        simulate_weight_matrix_allocation();
-    }
-
-    // 1. THE LEXICON LAYER: Translates human language into numeric indices
-    void initialize_local_lexicon() {
-        std::vector<std::string> local_vocab = {
-            "Felidity", "requires", "proper", "Earl", "Grey", "tea", 
-            "to", "process", "husband", "memory", "anchors", "."
-        };
-        
-        for (size_t i = 0; i < local_vocab.size(); ++i) {
-            lexicon_map[local_vocab[i]] = i;
-            reverse_vocab.push_back(local_vocab[i]);
-        }
-        std::cout << "[📊] Lexicon Matrix Status: " << lexicon_map.size() << " Tokens Loaded Safely into RAM.\n";
-    }
-
-    // 2. MATRIX WEIGHING SIMULATION: Emulates loading a physical GGUF file from the disk drive
-    void simulate_weight_matrix_allocation() {
-        // Simulating the mathematical floating-point parameters of an offline model file
-        hardware_matrix_weights = {22.4f, 4.1f, 12.8f, 19.5f, 18.9f, 25.2f, 1.2f, 3.5f, 15.6f, 17.4f, 16.1f, 5.0f};
-        std::cout << "[💾] Weight Allocation Matrix: Initialized from Binary Storage.\n";
-    }
-
-    // 3. SEMANTICS & MACHINE LANGUAGE KERNEL: Computes vector positions using temperature rules
-    std::string evaluate_next_token(const std::string& input_prompt) {
-        std::cout << "[🧠] Processing Input Semantics for Prompt: \"" << input_prompt << "\"\n";
-
-        // Prevent mathematical divide-by-zero errors in the engine runtime
-        float temp_safeguard = std::max(system_temperature, 0.01f);
-        
-        std::vector<float> scaled_logits(hardware_matrix_weights.size());
-        float max_logit = -INFINITY;
-
-        // Apply Temperature Matrix Scaling and track maximum element to avoid memory register overflow
-        for (size_t i = 0; i < hardware_matrix_weights.size(); ++i) {
-            scaled_logits[i] = hardware_matrix_weights[i] / temp_safeguard;
-            if (scaled_logits[i] > max_logit) {
-                max_logit = scaled_logits[i];
-            }
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krystle Hamlett | Software Engineer & AI Systems Portfolio</title>
+    <style>
+        :root {
+            --bg-deep: #060608;
+            --bg-surface: rgba(16, 16, 24, 0.75);
+            --accent-glow: #00ffcc;
+            --accent-matrix: #ff007f;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 255, 204, 0.15);
         }
 
-        // Softmax Vector Calculation Layer: Translates raw tensor weights into absolute probabilities
-        std::vector<float> probabilities(scaled_logits.size());
-        float sum_exp = 0.0f;
-        
-        for (size_t i = 0; i < scaled_logits.size(); ++i) {
-            probabilities[i] = std::exp(scaled_logits[i] - max_logit); // Softmax normalization
-            sum_exp += probabilities[i];
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
         }
 
-        for (size_t i = 0; i < probabilities.size(); ++i) {
-            probabilities[i] /= sum_exp;
+        header {
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.9) 0%, transparent 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 3.5rem 1rem 2.5rem 1rem;
+            text-align: center;
+            position: relative;
         }
 
-        // Deterministic Sampling: Select the highest probability mathematical token index
-        auto max_iter = std::max_element(probabilities.begin(), probabilities.end());
-        int predicted_token_id = std::distance(probabilities.begin(), max_iter);
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
 
-        // Map the numeric machine vector back to the human lexicon array
-        return reverse_vocab[predicted_token_id];
-    }
-};
+        .header-title {
+            color: var(--text-main);
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 4px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(241, 245, 249, 0.3);
+        }
 
-int main() {
-    std::cout << "======================================================================\n";
-    std::cout << "     ATHENAPSYCHE EMBEDDED INFERENCE ENGINE CORE runtime ENGINE V1.0  \n";
-    std::cout << "======================================================================\n";
+        .header-subtitle {
+            color: var(--accent-glow);
+            font-size: 1rem;
+            margin-top: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-    // Set engine temperature strictly to 0.1 to eliminate creative drift and enforce data fidelity
-    AthenapsycheEngine core_engine(0.1f);
-    
-    std::string prompt = "Felidity is tracking data states, she definitely needs her";
-    std::string output_token = core_engine.evaluate_next_token(prompt);
+        nav {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0 0 0;
+        }
 
-    std::cout << "\n[🚀] HARDWARE OUTPUT EXTRAPOLATION COMPLETED SUCCESSFULLY:";
-    std::cout << "\nNext Predicted Token String: >>> " << output_token << " <<<\n";
-    std::cout << "======================================================================\n";
-    
-    return 0;
-}
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--accent-glow);
+            border-radius: 4px;
+            background: rgba(0, 255, 204, 0.05);
+            border-color: rgba(0, 255, 204, 0.2);
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .bio-summary {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-glow);
+            border-radius: 0 8px 8px 0;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 204, 0.3);
+            box-shadow: 0 12px 40px 0 rgba(0, 255, 204, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-tag {
+            color: var(--accent-matrix);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-title {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            margin: 0.6rem 0 1rem 0;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .tech-badge {
+            border-color: rgba(0, 255, 204, 0.2);
+            background: rgba(0, 255, 204, 0.02);
+        }
+
+        h2 {
+            border-left: 3px solid var(--accent-matrix);
+            color: var(--text-main);
+            padding-left: 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 5rem;
+            text-transform: uppercase;
+        }
+
+        .metrics-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .metrics-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .metrics-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .metrics-item::before {
+            content: "▶";
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            margin-right: 1rem;
+        }
+
+        .metrics-item strong {
+            color: var(--text-main);
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin-top: 6rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="header-title">THE ATHENAPSYCHE PORTFOLIO</h1>
+        <div class="header-subtitle">SYSTEM ARCHITECTURE ∩ COGNITIVE DATA INTEGRITY</div>
+        <nav>
+            <a href="#lab-deployments">[🔬 Deployments]</a>
+            <a href="#systems-synthesis">[🧠 Research]</a>
+            <a href="#metrics">[📊 Analytics]</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BIO SUMMARY -->
+        <section class="bio-summary">
+            <p style="margin: 0; font-size: 1.1rem; line-height: 1.8; color: var(--text-main);">
+                Dual-degree computer science and psychology scholar (<strong>4.0 GPA</strong>) designing secure, deterministic local AI orchestration layers and zero-trust perimeter defense infrastructure. Specialized in building portless, air-gapped system pipelines that isolate processing parameters straight to host hardware registers.
+            </p>
+        </section>
+
+        <h2 id="lab-deployments">🔬 Featured Lab Deployments</h2>
+        <section class="grid">
+            <!-- PROJECT 1 -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Systems Logic // C++ Core</div>
+                    <h3 class="card-title">athenapsyche-core-engine</h3>
+                    <p class="card-text">
+                        A bare-metal, dependency-free local AI inference simulation execution layer written from scratch in optimized C++. Implements Attack Surface Reduction by dropping the network adapter stack completely, bypassing traditional web API wrapper vulnerabilities to guarantee absolute host isolation.
+                    </p>
+                </div>
+                <div class="tech-badges-container">
+                    <span class="tech-badge">C++17 Binary</span>
+                    <span class="tech-badge">Matrix Scaling</span>
+                    <span class="tech-badge">Tokenizer Array</span>
+                    <span class="tech-badge">Zero-Network</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="card">
+Use code with caution.AI Engineering // PythonProject Felidity Core Dashboard (v1.7)Engineered a stateful memory persistence framework for local Large Language Models to bypass stateless amnesia walls. Interfaced via raw text data streams and physical hardware subprocess pipes to prevent data loss. Features an operational multi-theme HUD interface (Tweed, Ghost, Cyber).Ollama DaemonPython RuntimeNLTK PipelinesTkinter UISecOps // Infrastructure"Shadow" Zero-Trust Network RangeDeployed an enterprise-grade local network core using a physical Cisco Catalyst 3850 hardware switch. Architected custom inter-VLAN zoning restrictions, 802.1Q encapsulation trunk links, out-of-band serial link administration, and hardware-enforced sticky MAC address port security configurations.Cisco IOS CLILayer 2/3 SwitchingWireshark AnalysisKali Linux🧠 Academic Research & Systems Synthesis📊 Core Calibration Metrics--- STATUS: RUNTIME DEPLOYMENT ACTIVE // ZERO-TRUST NODE VERIFIED ---
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krystle Hamlett | Software Engineer & AI Systems Portfolio</title>
+    <style>
+        :root {
+            --bg-deep: #060608;
+            --bg-surface: rgba(16, 16, 24, 0.75);
+            --accent-glow: #00ffcc;
+            --accent-matrix: #ff007f;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 255, 204, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.9) 0%, transparent 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 3.5rem 1rem 2.5rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .header-title {
+            color: var(--text-main);
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 4px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(241, 245, 249, 0.3);
+        }
+
+        .header-subtitle {
+            color: var(--accent-glow);
+            font-size: 1rem;
+            margin-top: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0 0 0;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--accent-glow);
+            border-radius: 4px;
+            background: rgba(0, 255, 204, 0.05);
+            border-color: rgba(0, 255, 204, 0.2);
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .bio-summary {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-glow);
+            border-radius: 0 8px 8px 0;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 204, 0.3);
+            box-shadow: 0 12px 40px 0 rgba(0, 255, 204, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-tag {
+            color: var(--accent-matrix);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-title {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            margin: 0.6rem 0 1rem 0;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .tech-badge {
+            border-color: rgba(0, 255, 204, 0.2);
+            background: rgba(0, 255, 204, 0.02);
+        }
+
+        h2 {
+            border-left: 3px solid var(--accent-matrix);
+            color: var(--text-main);
+            padding-left: 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 5rem;
+            text-transform: uppercase;
+        }
+
+        .metrics-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .metrics-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .metrics-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .metrics-item::before {
+            content: "▶";
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            margin-right: 1rem;
+        }
+
+        .metrics-item strong {
+            color: var(--text-main);
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin-top: 6rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="header-title">THE ATHENAPSYCHE PORTFOLIO</h1>
+        <div class="header-subtitle">SYSTEM ARCHITECTURE ∩ COGNITIVE DATA INTEGRITY</div>
+        <nav>
+            <a href="#lab-deployments">[🔬 Deployments]</a>
+            <a href="#systems-synthesis">[🧠 Research]</a>
+            <a href="#metrics">[📊 Analytics]</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BIO SUMMARY -->
+        <section class="bio-summary">
+            <p style="margin: 0; font-size: 1.1rem; line-height: 1.8; color: var(--text-main);">
+                Dual-degree computer science and psychology scholar (<strong>4.0 GPA</strong>) designing secure, deterministic local AI orchestration layers and zero-trust perimeter defense infrastructure. Specialized in building portless, air-gapped system pipelines that isolate processing parameters straight to host hardware registers.
+            </p>
+        </section>
+
+        <h2 id="lab-deployments">🔬 Featured Lab Deployments</h2>
+        <section class="grid">
+            <!-- PROJECT 1 -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Systems Logic // C++ Core</div>
+                    <h3 class="card-title">athenapsyche-core-engine</h3>
+                    <p class="card-text">
+                        A bare-metal, dependency-free local AI inference simulation execution layer written from scratch in optimized C++. Implements Attack Surface Reduction by dropping the network adapter stack completely, bypassing traditional web API wrapper vulnerabilities to guarantee absolute host isolation.
+                    </p>
+                </div>
+                <div class="tech-badges-container">
+                    <span class="tech-badge">C++17 Binary</span>
+                    <span class="tech-badge">Matrix Scaling</span>
+                    <span class="tech-badge">Tokenizer Array</span>
+                    <span class="tech-badge">Zero-Network</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="card">
+
+AI Engineering // PythonProject Felidity Core Dashboard (v1.7)Engineered a stateful memory persistence framework for local Large Language Models to bypass stateless amnesia walls. Interfaced via raw text data streams and physical hardware subprocess pipes to prevent data loss. Features an operational multi-theme HUD interface (Tweed, Ghost, Cyber).Ollama DaemonPython RuntimeNLTK PipelinesTkinter UISecOps // Infrastructure"Shadow" Zero-Trust Network RangeDeployed an enterprise-grade local network core using a physical Cisco Catalyst 3850 hardware switch. Architected custom inter-VLAN zoning restrictions, 802.1Q encapsulation trunk links, out-of-band serial link administration, and hardware-enforced sticky MAC address port security configurations.Cisco IOS CLILayer 2/3 SwitchingWireshark AnalysisKali Linux🧠 Academic Research & Systems Synthesis📊 Core Calibration Metrics--- STATUS: RUNTIME DEPLOYMENT ACTIVE // ZERO-TRUST NODE VERIFIED ---
